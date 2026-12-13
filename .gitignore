@@ -1,0 +1,12 @@
+node_modules/
+.skill-state/
+.web-inspector-cache/
+.mocker-cache/
+.env
+.env.*
+*.log
+.DS_Store
+/mockups/
+/captures/
+/playwright-report/
+/test-results/

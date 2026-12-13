@@ -1,0 +1,58 @@
+# AMK Mocker
+
+Capture a website or start with a blank page. Ask your coding agent to try a design change, then compare the result with the original in a local viewer. Your application stays untouched.
+
+## Install
+
+Use Node.js 24.15+ on the 24.x line, or Node.js 26+, with npm and npx. Run this command in the project where you want the skills available.
+
+```sh
+npx skills add andreamk/amk-mocker#main --skill '*'
+```
+
+Choose your agent when prompted. Add `-g` to install for your user account across projects. For a manual installation, [download the main branch ZIP](https://github.com/andreamk/amk-mocker/archive/refs/heads/main.zip) and copy all five folders from `skills/` into your agent's skills directory.
+
+Mocker and the three browser shortcuts require `amk-web-inspector`. If you only want Mocker and its dependency, use this command.
+
+```sh
+npx skills add andreamk/amk-mocker#main --skill amk-mocker amk-web-inspector
+```
+
+## Try a first mockup
+
+1. Start a new agent session and ask **“Use amk-mocker --new to capture https://example.com/ as a homepage mockup.”**
+2. Pick a folder for your mockups and confirm the project details. You can also start with a blank page.
+3. Open the viewer link. Mocker waits for your next request.
+4. Ask **“Create a variant with a larger headline and a blue button.”** Compare the variant with the original in the viewer.
+
+To resume later, give Mocker the project folder or the parent folder containing all your mockups. No project configuration file is required.
+
+## Included skills
+
+| Skill | Use it to |
+| --- | --- |
+| [amk-mocker](docs/mocker.md) | Create projects, edit variants and compare designs |
+| [amk-web-inspector](docs/web-inspector.md) | Capture HTML and assets, run Chromium and manage browser sessions |
+| [amk-capture-screenshot](docs/capture-screenshot.md) | Save a page or element as a PNG |
+| [amk-dom-inspector](docs/dom-inspector.md) | Inspect rendered elements and computed styles |
+| [amk-web-content](docs/web-content.md) | Read rendered pages as Markdown |
+
+## Local setup and privacy
+
+First use installs local npm dependencies. Browser operations also download Chromium and require its system libraries. Interactive login needs a graphical display. Open the viewer on the machine where Mocker runs.
+
+Keep private captures and screenshots out of shared repositories. Web Inspector stores login sessions unencrypted in its local `.skill-state/data/sessions/` folder. Anyone with access to these files can reuse the session. Ask Web Inspector to list or clear saved sessions before sharing an installation.
+
+## Development
+
+Use `develop` for changes and pull requests. Install from `main` for releases. To run the tests from a clean checkout, initialize both runtimes first.
+
+```sh
+node skills/amk-mocker/bin/init.js
+node skills/amk-web-inspector/bin/init.js
+npm --prefix skills/amk-mocker test
+npm --prefix skills/amk-web-inspector test
+node --test scripts/testing/tests/mocker-web-inspector.test.js
+```
+
+[Andrea Leoni](https://amkdeveloper.com/) · [MIT License](LICENSE) · [Changelog](CHANGELOG.md)

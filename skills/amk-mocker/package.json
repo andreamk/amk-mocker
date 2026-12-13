@@ -1,0 +1,18 @@
+{
+  "name": "mocker-skill",
+  "private": true,
+  "description": "Internal runtime for the amk-mocker agent skill. Not published.",
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "cheerio": "1.2.0",
+    "lucide": "1.25.0"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  }
+}

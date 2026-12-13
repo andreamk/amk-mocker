@@ -1,0 +1,676 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    background: #faf7f4;
+    color: #1a0f0a;
+    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Toolbar ──────────────────────────────────────────── */
+
+.toolbar {
+    flex: none;
+    background: #fff;
+    border-bottom: 1px solid #e8ddd2;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.toolbar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    position: relative;
+}
+
+/* ── Back button ──────────────────────────────────────── */
+
+.back {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    color: #6b5b50;
+    text-decoration: none;
+    font-size: 0;
+    line-height: 0;
+    transition: background .12s, color .12s;
+}
+.back:hover { background: #faf0e8; color: #fe4715; }
+
+/* ── Title block + info button ───────────────────────── */
+
+.title-block {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    padding-right: 4px;
+}
+.title-block h1 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+}
+
+.info-btn {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    line-height: 0;
+    background: transparent;
+    border: 0;
+    color: #6b5b50;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color .12s;
+}
+.info-btn:hover,
+.info-btn[aria-expanded="true"] { color: #fe4715; }
+
+/* ── Info popover ─────────────────────────────────────── */
+
+.info-popover {
+    position: absolute;
+    top: 42px;
+    left: 14px;
+    z-index: 100;
+    width: 360px;
+    max-width: calc(100vw - 28px);
+    background: #fff;
+    border: 1px solid #e8ddd2;
+    border-radius: 8px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .12), 0 2px 6px rgba(0, 0, 0, .06);
+    padding: 14px 16px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #1a0f0a;
+    display: none;
+}
+.info-popover[data-open="true"] { display: block; }
+.info-popover h2 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.info-popover p {
+    margin: 0 0 8px;
+    color: #6b5b50;
+}
+.info-popover p:empty { display: none; }
+.info-popover dl {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 4px 10px;
+    font-size: 11px;
+    margin: 0;
+}
+.info-popover dt {
+    color: #9a8a7e;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    margin: 0;
+}
+.info-popover dd {
+    margin: 0;
+    color: #1a0f0a;
+    word-break: break-word;
+}
+
+/* ── Layer rail ───────────────────────────────────────── */
+
+.layer-rail {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 28px;
+    margin: 0 14px;
+    min-width: 0;
+}
+
+.layer-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #d8c9bb transparent;
+    padding: 2px 6px;
+    scroll-behavior: smooth;
+    max-width: 100%;
+}
+.layer-chips::-webkit-scrollbar { height: 4px; }
+.layer-chips::-webkit-scrollbar-thumb { background: #d8c9bb; border-radius: 4px; }
+.layer-chips::-webkit-scrollbar-track { background: transparent; }
+
+.layer-rail[data-overflow="false"] .layer-chips {
+    justify-content: center;
+}
+.layer-rail[data-overflow="true"] .layer-chips {
+    margin-left: 44px;
+    margin-right: 44px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+}
+
+.layer-chips button {
+    appearance: none;
+    border: 1px solid #e8ddd2;
+    background: #fff;
+    color: #6b5b50;
+    padding: 3px 9px;
+    font: inherit;
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    border-radius: 999px;
+    cursor: pointer;
+    flex: none;
+    transition: border-color .12s, background .12s, color .12s;
+}
+.layer-chips button:hover { border-color: #fe4715; color: #1a0f0a; }
+.layer-chips button[aria-pressed="true"] {
+    background: #fe4715;
+    border-color: #fe4715;
+    color: #fff;
+}
+
+/* ── Rail arrows ──────────────────────────────────────── */
+
+.rail-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid #e8ddd2;
+    background: #fff;
+    color: #6b5b50;
+    border-radius: 999px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+    line-height: 0;
+    z-index: 3;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .12), 0 0 0 3px #fff;
+    transition: border-color .12s, color .12s;
+}
+.rail-arrow.prev { left: 2px; }
+.rail-arrow.next { right: 2px; }
+.layer-rail[data-overflow="true"] .rail-arrow { display: inline-flex; }
+.rail-arrow:hover { border-color: #fe4715; color: #fe4715; }
+
+/* ── Right controls cluster (classe storica .left-controls) ─ */
+
+.left-controls {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding-left: 12px;
+}
+
+/* Default spacing between adjacent control groups (no divider). */
+.left-controls > * + * { margin-left: 4px; }
+
+/* Wider spacing where a vertical divider is drawn between groups.
+   The divider sits at the midpoint so the gap on either side is equal. */
+.left-controls .sync-handle + .mode-switch,
+.left-controls .mode-switch + .control {
+    margin-left: 14px;
+    position: relative;
+}
+.left-controls .sync-handle + .mode-switch::before,
+.left-controls .mode-switch + .control::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 4px;
+    bottom: 4px;
+    width: 1px;
+    background: #f0e7dc;
+    pointer-events: none;
+}
+
+/* ── Mode switch (segmented control, icon-only) ──────── */
+
+.mode-switch {
+    flex: none;
+    display: inline-flex;
+    background: #f4ece4;
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+}
+.mode-switch button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    width: 26px;
+    height: 22px;
+    padding: 0;
+    font: inherit;
+    font-size: 0;
+    line-height: 0;
+    color: #6b5b50;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .12s, color .12s;
+}
+.mode-switch button:hover { color: #1a0f0a; }
+.mode-switch button[aria-pressed="true"] {
+    background: #fff;
+    color: #fe4715;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+}
+
+/* ── Viewport / scale controls ───────────────────────── */
+
+.left-controls .control {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    color: #6b5b50;
+}
+.left-controls .control > span {
+    /* visually hidden, screen readers still read it */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.left-controls .control .ctrl-glyph {
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b5b50;
+    pointer-events: none;
+    z-index: 1;
+    line-height: 0;
+}
+.left-controls .control select {
+    appearance: none;
+    background: #fff;
+    border: 1px solid #e8ddd2;
+    color: #1a0f0a;
+    border-radius: 6px;
+    height: 26px;
+    padding: 0 22px 0 26px;
+    font: inherit;
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    min-width: 78px;
+    cursor: pointer;
+    background-image:
+        linear-gradient(45deg, transparent 50%, #6b5b50 50%),
+        linear-gradient(135deg, #6b5b50 50%, transparent 50%);
+    background-position: calc(100% - 12px) 50%, calc(100% - 8px) 50%;
+    background-size: 4px 4px, 4px 4px;
+    background-repeat: no-repeat;
+}
+.left-controls .control select:hover { border-color: #fe4715; }
+.left-controls .control select:focus { outline: 2px solid #fbd6c4; outline-offset: 1px; }
+
+/* ── Tooltip engine ───────────────────────────────────── */
+
+.mck-tip {
+    position: fixed;
+    z-index: 1000;
+    max-width: 320px;
+    background: #1a0f0a;
+    color: #faf7f4;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .22), 0 2px 4px rgba(0, 0, 0, .12);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity .12s ease, transform .12s ease;
+}
+.mck-tip[data-open="true"] {
+    opacity: 1;
+    transform: translateY(0);
+}
+.mck-tip::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: inherit;
+    transform: rotate(45deg);
+    left: var(--arrow-x, 50%);
+    margin-left: -4px;
+}
+.mck-tip[data-side="bottom"]::after { top: -4px; }
+.mck-tip[data-side="top"]::after    { bottom: -4px; }
+.mck-tip .tip-title {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fbd6c4;
+    margin-bottom: 3px;
+}
+.mck-tip .tip-body { color: inherit; }
+
+/* ── Stage / panel (frameless) ────────────────────────── */
+
+.stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    gap: 0;
+    padding: 0;
+    background: #faf7f4;
+    position: relative;
+}
+
+.stage.mode-single  { grid-template-columns: 1fr; }
+.stage.mode-split   { grid-auto-flow: column; grid-auto-columns: 1fr; }
+.stage.mode-stacked { grid-template-columns: 1fr; grid-auto-rows: 1fr; }
+
+/* ── Diff mode ────────────────────────────────────────────
+ * Three columns side-by-side: old | diff | new. The first and third
+ * are normal panels; the middle one (.panel-diff) hosts two iframes
+ * stacked inside the same .panel-frame, blended with mix-blend-mode.
+ * Scroll sync between columns is handled by SyncManager exactly as
+ * in split mode.
+ */
+.stage.mode-diff {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+}
+.stage.mode-diff .panel + .panel { margin-left: 4px; position: relative; }
+.stage.mode-diff .panel + .panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -4px;
+    width: 4px;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(
+        to bottom,
+        rgba(254, 71, 21, 0) 0%,
+        rgba(254, 71, 21, .85) 8%,
+        #1a0f0a 28%,
+        #1a0f0a 72%,
+        rgba(254, 71, 21, .85) 92%,
+        rgba(254, 71, 21, 0) 100%
+    );
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, .08), inset -1px 0 0 rgba(0, 0, 0, .18);
+}
+
+/* The diff panel itself: behaves like a normal panel from the outside,
+   but its frame holds a two-iframe stack that blends inside. */
+.panel-diff .diff-frame {
+    background: #000;
+    filter: invert(1) grayscale(1);
+}
+.panel-diff .diff-stack {
+    position: relative;
+}
+.panel-diff .diff-stack .scale-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: transparent;
+}
+.panel-diff .diff-stack .scale-wrap iframe {
+    background: transparent;
+}
+.panel-diff .diff-stack .diff-new {
+    mix-blend-mode: difference;
+}
+
+/* Disabled state for the diff mode button (no variants available). */
+.mode-switch button[disabled] {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Gradient separator between adjacent panels */
+
+.stage.mode-split .panel + .panel {
+    margin-left: 4px;
+    position: relative;
+}
+.stage.mode-split .panel + .panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -4px;
+    width: 4px;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(
+        to bottom,
+        rgba(254, 71, 21, 0) 0%,
+        rgba(254, 71, 21, .85) 8%,
+        #1a0f0a 28%,
+        #1a0f0a 72%,
+        rgba(254, 71, 21, .85) 92%,
+        rgba(254, 71, 21, 0) 100%
+    );
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, .08), inset -1px 0 0 rgba(0, 0, 0, .18);
+}
+
+.stage.mode-stacked .panel + .panel {
+    margin-top: 4px;
+    position: relative;
+}
+.stage.mode-stacked .panel + .panel::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -4px;
+    height: 4px;
+    width: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(
+        to right,
+        rgba(254, 71, 21, 0) 0%,
+        rgba(254, 71, 21, .85) 8%,
+        #1a0f0a 28%,
+        #1a0f0a 72%,
+        rgba(254, 71, 21, .85) 92%,
+        rgba(254, 71, 21, 0) 100%
+    );
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 -1px 0 rgba(0, 0, 0, .18);
+}
+
+/* Panel head */
+
+.panel-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border-bottom: 1px solid #e8ddd2;
+    background: transparent;
+    min-height: 28px;
+}
+
+.panel-head .layer-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fe4715;
+    padding: 1px 7px;
+    background: transparent;
+    border: 1px solid #fbd6c4;
+    border-radius: 999px;
+}
+
+.panel-head .desc { display: none; }
+
+.panel-head .panel-info {
+    appearance: none;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    line-height: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: #6b5b50;
+    cursor: help;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color .12s;
+    margin-left: auto;
+}
+.panel-head .panel-info:hover { color: #fe4715; }
+
+.panel-head a.open {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 0;
+    font-size: 0;
+    color: #6b5b50;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background .12s, color .12s;
+}
+.panel-head a.open:hover { background: #faf0e8; color: #fe4715; }
+
+/* Iframe host: fills the remaining panel area, scroll container. */
+.panel-frame {
+    flex: 1 1 auto;
+    position: relative;
+    overflow: auto;
+    background: #fff;
+    min-height: 0;
+}
+
+.panel-frame iframe {
+    border: 0;
+    background: #fff;
+    display: block;
+}
+
+.panel-frame .scale-wrap { position: relative; }
+.panel-frame .scale-wrap iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+}
+
+/* ── Sync handle (in toolbar controls) ────────────────── */
+
+.sync-handle {
+    appearance: none;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    margin-left: 2px;
+    border: 1px solid #e8ddd2;
+    background: #fff;
+    color: #6b5b50;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    transition: background .12s, color .12s, border-color .12s;
+}
+.sync-handle:hover { border-color: #fe4715; color: #fe4715; }
+.sync-handle[aria-pressed="true"] {
+    background: #fe4715;
+    border-color: #fe4715;
+    color: #fff;
+}
+body[data-stage-mode="single"] .sync-handle { display: none; }
+
+/* ── Lucide icon sizing ──────────────────────────────── */
+
+.toolbar svg.lucide,
+.stage svg.lucide,
+.sync-handle svg.lucide {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.6;
+    color: currentColor;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* ── Empty / error states ─────────────────────────────── */
+
+.empty {
+    margin: 40px auto;
+    color: #6b5b50;
+    font-style: italic;
+    text-align: center;
+}
+
+/* ── Responsive: collapse split to stacked on narrow screens ── */
+
+@media (max-width: 900px) {
+    .stage.mode-split {
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+        grid-template-columns: 1fr;
+    }
+}

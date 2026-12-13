@@ -1,0 +1,11 @@
+{
+  "step_summary": "<what this variant changes relative to the previous one>",
+  "created_at": "<ISO 8601 UTC timestamp>",
+  "changes": [
+    {
+      "type": "<css_overrides | js_overrides | html_replace | asset_replace>",
+      "file": "<path relative to the variant folder, e.g. css/overrides.css>",
+      "summary": "<free-text description of this single change>"
+    }
+  ]
+}

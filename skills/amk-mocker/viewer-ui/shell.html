@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Mocker · loading…</title>
+    <link rel="stylesheet" href="/_viewer/shell.css">
+    <script>
+        window.__MOCKER__ = {
+            mockName: "__MOCK_NAME__"
+        };
+    </script>
+    <script src="/_viewer/lucide.min.js"></script>
+</head>
+<body>
+    <header class="toolbar">
+        <div class="toolbar-row">
+            <a class="back" href="/" title="All mockups">
+                <i data-lucide="arrow-left"></i>
+            </a>
+            <div class="title-block">
+                <h1 id="title">…</h1>
+                <button class="info-btn" id="info-btn" type="button" aria-expanded="false" aria-controls="info-popover" title="Project info">
+                    <i data-lucide="info"></i>
+                </button>
+            </div>
+            <div class="info-popover" id="info-popover" data-open="false" role="dialog" aria-label="Project info">
+                <h2 id="info-title"></h2>
+                <p id="info-intent"></p>
+                <dl id="info-dl"></dl>
+            </div>
+            <div class="layer-rail" id="layer-rail" data-overflow="false">
+                <button class="rail-arrow prev" type="button" title="Scroll layers left">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <div class="layer-chips" id="layer-chips" role="group" aria-label="Layers"></div>
+                <button class="rail-arrow next" type="button" title="Scroll layers right">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+            </div>
+            <div class="left-controls">
+                <label class="control" id="page-control" title="Project page" hidden>
+                    <i data-lucide="file" class="ctrl-glyph"></i>
+                    <span>Page</span>
+                    <select id="page-select"></select>
+                </label>
+                <button class="sync-handle" id="sync-handle" type="button" aria-pressed="true" title="Sync scroll across panels">
+                    <i data-lucide="link"></i>
+                </button>
+                <div class="mode-switch" id="mode-switch" role="tablist" aria-label="Layout mode">
+                    <button data-mode="split"   type="button" role="tab" title="Split">
+                        <i data-lucide="columns-2"></i>
+                    </button>
+                    <button data-mode="stacked" type="button" role="tab" title="Stacked">
+                        <i data-lucide="rows-2"></i>
+                    </button>
+                    <button data-mode="single"  type="button" role="tab" title="Single">
+                        <i data-lucide="square"></i>
+                    </button>
+                    <button data-mode="diff"    type="button" role="tab" title="Diff">
+                        <i data-lucide="layers-2"></i>
+                    </button>
+                </div>
+                <label class="control" title="Viewport width">
+                    <i data-lucide="monitor" class="ctrl-glyph"></i>
+                    <span>Viewport</span>
+                    <select id="vw-select">
+                        <option value="auto">Auto</option>
+                        <option value="1920">1920</option>
+                        <option value="1440">1440</option>
+                        <option value="1280">1280</option>
+                        <option value="1024">1024</option>
+                        <option value="768">768</option>
+                        <option value="375">375</option>
+                    </select>
+                </label>
+                <label class="control" title="Render scale">
+                    <i data-lucide="maximize-2" class="ctrl-glyph"></i>
+                    <span>Scale</span>
+                    <select id="scale-select">
+                        <option value="fit">Fit</option>
+                        <option value="1">100%</option>
+                        <option value="0.75">75%</option>
+                        <option value="0.5">50%</option>
+                        <option value="0.33">33%</option>
+                    </select>
+                </label>
+            </div>
+        </div>
+    </header>
+    <main id="stage" class="stage"></main>
+    <script src="/_viewer/shell-core.js"></script>
+    <script src="/_viewer/shell-panels.js"></script>
+    <script src="/_viewer/shell-sync.js"></script>
+    <script src="/_viewer/shell.js"></script>
+</body>
+</html>
