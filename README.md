@@ -4,19 +4,38 @@ Capture a website or start with a blank page. Ask your coding agent to try a des
 
 ## Install
 
+### Ask your coding agent
+
+Open your project in Claude Code, Codex or another compatible agent and paste this prompt.
+
+```text
+Install all five skills from andreamk/amk-mocker#main for this agent in the current project.
+Use the Vercel Skills CLI.
+If prerequisites are missing, list them and wait for my approval before installing them.
+Verify that all five skills are available.
+```
+
+After installation, start a new session and [try your first mockup](#try-a-first-mockup).
+
+### Install from the terminal
+
 Use Node.js 24.15+ on the 24.x line, or Node.js 26+, with npm and npx. Run this command in the project where you want the skills available.
 
 ```sh
 npx skills add andreamk/amk-mocker#main --skill '*'
 ```
 
-Choose your agent when prompted. Add `-g` to install for your user account across projects. For a manual installation, [download the main branch ZIP](https://github.com/andreamk/amk-mocker/archive/refs/heads/main.zip) and copy all five folders from `skills/` into your agent's skills directory.
+Choose your agent when prompted. Add `-g` to install for your user account across projects.
 
 Mocker and the three browser shortcuts require `amk-web-inspector`. If you only want Mocker and its dependency, use this command.
 
 ```sh
 npx skills add andreamk/amk-mocker#main --skill amk-mocker amk-web-inspector
 ```
+
+### Download the ZIP
+
+[Download the main branch ZIP](https://github.com/andreamk/amk-mocker/archive/refs/heads/main.zip), extract it and copy all five folders from `skills/` into your agent's skills directory.
 
 ## Try a first mockup
 
