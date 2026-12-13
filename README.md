@@ -1,6 +1,6 @@
 # AMK Mocker
 
-Capture a website or start with a blank page. Ask your coding agent to try a design change, then compare the result with the original in a local viewer. Your application stays untouched.
+Capture a website or web app, or start with a blank page. Ask your coding agent to try a design change, then compare the result with the original in a local viewer. Your application stays untouched.
 
 ## Install
 
@@ -40,8 +40,8 @@ npx skills add andreamk/amk-mocker#main --skill amk-mocker amk-web-inspector
 
 ## Try a first mockup
 
-1. Start a new session and ask **“Use amk-mocker.”** After setup, choose **Capture an existing website** and give it a URL such as `https://example.com/`.
-2. Pick a folder for your mockups and confirm the project details. You can also start with a blank page.
+1. Start a new session and ask **“Use amk-mocker.”** After setup, choose **Capture an existing website or web app** and give it a URL such as `https://example.com/`.
+2. Pick a folder and confirm which pages to capture. You can also start with a blank page.
 3. Open the viewer link. Mocker waits for your next request.
 4. Ask **“Create a variant with a larger headline and a blue button.”** Compare the variant with the original in the viewer.
 

@@ -1,14 +1,12 @@
 {
   "slug": "<kebab-case slug>",
   "created_at": "<ISO 8601 UTC timestamp>",
-  "intent": "<one or two sentences describing the mockup goal>",
+  "intent": "",
   "pages": [
     { "url": "<page URL>", "description": "<what this page is>", "auth": false }
   ],
-  "references": [
-    "<URL or source to draw inspiration from>"
-  ],
+  "references": [],
   "capture": "<true | false>",
-  "with_js": "<true | false>",
+  "with_js": false,
   "notes": ""
 }

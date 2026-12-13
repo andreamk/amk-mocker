@@ -6,7 +6,7 @@ license: MIT
 metadata:
   author: "Andrea Leoni"
   author-url: "https://amkdeveloper.com/"
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # Mocker — Router
@@ -31,13 +31,15 @@ node "<skill-dir>/bin/init.js"
 
 ## Mockups folder
 
+When the user supplies a URL to work on without an active mockup, treat it as `--new` with capture selected. A blank start also selects `--new`. During creation, ask only for missing setup details. Save design questions and suggestions for the conversation after the viewer opens.
+
 For `--new`, `--set` or a plain request without an active mockup, use the supplied folder or ask “Which folder should I use?” in the user's language. Run from the user's working directory:
 
 ```bash
 node "<skill-dir>/bin/mocker.js" project-info --folder "<path>"
 ```
 
-For explicit `--new`, append `--root-only` to skip listing other projects. Keep the returned `mockups_root` (parent) and selected `mockup_dir` (one project) in conversation only. For `--new`, create under `mockups_root` even if the path points to a mockup. Otherwise follow `--set` with the result. On error, report it and ask for another folder.
+For `--new`, append `--root-only` to skip listing other projects. Keep the returned `mockups_root` (parent) and selected `mockup_dir` (one project) in conversation only. For `--new`, create under `mockups_root` even if the path points to a mockup. Otherwise follow `--set` with the result. On error, report it and ask for another folder.
 
 ## Temporary files
 
@@ -59,7 +61,7 @@ Start with the matching mode. Resume a pending prompt only after selecting an ex
 | `--new` | [`modes/new.md`](modes/new.md) |
 | `--fork` | [`modes/fork.md`](modes/fork.md) |
 | `--set` | [`modes/set.md`](modes/set.md) |
-| initial request without an active mockup | [`modes/set.md`](modes/set.md) |
+| other initial request without an active mockup | [`modes/set.md`](modes/set.md) |
 | active mockup prompt | [`modes/mockup.md`](modes/mockup.md) |
 
 Internal procedures registered here:

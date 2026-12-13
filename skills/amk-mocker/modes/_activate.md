@@ -36,14 +36,16 @@ It prints JSON with `project`, `master`, `top` (variant + path + url), and `view
 
 ### After `--new`
 
-Use the project-specific `viewer` from `project-info`. Show only this reply in the user's language, with the interface URL as a prominent clickable link. Provide paths and direct page links only on request.
+Use the project-specific `viewer` from `project-info`. Show only this reply in the user's language, with the interface link prominently displayed. Translate the link label too. Provide paths and direct page links only on request.
 
 ```markdown
-Mocker is ready.
+**Your mockup is ready!**
 
-**[<viewer>](<viewer>)**
+**[Open AMK Mocker](<viewer>)**
 
-How would you like to proceed?
+We can now work on the design together. Describe a change, ask for a suggestion or explore different ideas.
+
+Where would you like to start?
 ```
 
 If `viewer` is null, say the project was created but the viewer failed to start and offer to retry with `--set`. In either case, stop here.
