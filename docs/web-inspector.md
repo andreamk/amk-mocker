@@ -12,7 +12,7 @@ For narrow tasks, [amk-capture-screenshot](capture-screenshot.md), [amk-dom-insp
 
 ## Requirements and authentication
 
-Node.js, npm and the pinned Chromium runtime are required for browser operations. Initialization installs the local package/browser dependencies, checks system libraries and verifies a headless launch; pages are loaded with the user agent of a regular desktop Chrome rather than the headless one; it does not install operating-system packages. Interactive login requires a graphical display. No project configuration is read.
+Use `--init` to prepare and verify the browser without opening a page. Node.js, npm, npx and the pinned Chromium runtime are required for setup. Initialization installs the local package/browser dependencies, checks system libraries and verifies a headless launch; pages are loaded with the user agent of a regular desktop Chrome rather than the headless one; it does not install operating-system packages. Interactive login requires a graphical display. No project configuration is read.
 
 Protected targets require a valid saved session. Missing authentication returns the login command instead of an anonymous capture. Sessions persist unencrypted in `.skill-state/data/sessions/`. Use the session commands to inspect or remove them. Browser runtime files live in `.skill-state/cache/`. Keep `.skill-state/` out of shared copies.
 

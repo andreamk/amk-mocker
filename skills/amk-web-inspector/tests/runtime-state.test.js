@@ -110,3 +110,13 @@ test('first login saves private browser state without prior setup', async (t) =>
     for (const name of names) assert.equal(fs.statSync(path.join(paths.sessionsDir, name)).mode & 0o777, 0o600);
   }
 });
+
+test('browser setup reports missing packages without downloading them', (t) => {
+  const { root, state } = fixture(t);
+  const modules = path.join(root, 'node_modules');
+  if (fs.lstatSync(modules, { throwIfNoEntry: false })?.isSymbolicLink()) fs.unlinkSync(modules);
+  fs.writeFileSync(path.join(root, 'package-lock.json'), '{}');
+  const output = execFileSync(process.execPath, [path.join(root, 'bin/init.js')], { cwd: root });
+  assert.deepEqual(JSON.parse(output), { status: 'setup-required' });
+  assert.equal(fs.existsSync(path.join(state, 'cache/runtime-ready')), false);
+});

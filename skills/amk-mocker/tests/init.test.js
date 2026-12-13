@@ -44,3 +44,38 @@ test('initialization migrates the existing stamp and keeps state private on subs
     }
   }
 });
+
+test('first setup waits for approval and welcomes once after a successful installation', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'skill_amk-mocker_'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'bin'));
+  const init = path.join(root, 'bin/init.js');
+  fs.copyFileSync(path.resolve(__dirname, '../bin/init.js'), init);
+  fs.writeFileSync(path.join(root, 'package-lock.json'), '{}');
+  const env = { ...process.env, PATH: '' };
+  const run = (...args) => spawnSync(process.execPath, [init, ...args], { cwd: root, env, encoding: 'utf8' });
+  const state = path.join(root, '.skill-state');
+  const marker = path.join(state, 'data/setup-complete');
+  const required = { status: 'setup-required', firstRun: true };
+  assert.deepEqual(JSON.parse(run().stdout), required);
+  assert.equal(fs.existsSync(state), false);
+  assert.notEqual(run('--install').status, 0);
+  assert.equal(fs.existsSync(marker), false);
+  assert.deepEqual(JSON.parse(run().stdout), required);
+
+  fs.writeFileSync(path.join(root, 'package.json'), '{"name":"fixture","version":"1.0.0"}');
+  fs.writeFileSync(path.join(root, 'package-lock.json'), '{"lockfileVersion":3,"packages":{"":{}}}');
+  env.PATH = process.env.PATH;
+  env.npm_config_offline = 'true';
+  const result = run('--install');
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), { status: 'ready', firstRun: true });
+  if (process.platform !== 'win32') assert.equal(fs.statSync(marker).mode & 0o777, 0o600);
+  fs.mkdirSync(path.join(root, 'node_modules'), { recursive: true });
+  env.PATH = '';
+  const again = run();
+  assert.equal(again.status, 0, again.stderr);
+  assert.equal(again.stdout, '');
+  fs.rmSync(path.join(state, 'cache'), { recursive: true });
+  assert.deepEqual(JSON.parse(run().stdout), { status: 'setup-required', firstRun: false });
+});

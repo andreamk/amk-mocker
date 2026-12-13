@@ -17,7 +17,7 @@ class MockerRuntime {
     } catch {
       throw new RuntimeMissingError(
         `Mocker runtime is incomplete: ${name} is missing.`,
-        `Mocker runtime is incomplete: ${name} is missing.\nRun: node ${INIT_SCRIPT}`
+        `Mocker runtime is incomplete: ${name} is missing.\nAfter approval, run: node "${INIT_SCRIPT}" --force`
       );
     }
   }

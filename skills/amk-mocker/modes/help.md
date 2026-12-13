@@ -9,5 +9,5 @@ USAGE
   amk-mocker --set       Select the active mockup for this conversation.
   amk-mocker --help      Show this help.
 
-Requires amk-web-inspector >=2.0.0. Only browser operations start Chromium.
+Requires amk-web-inspector >=2.1.0. First setup verifies Chromium. Later starts skip setup when ready.
 ```

@@ -4,7 +4,7 @@ Creates a new mockup project under `<mockups_root>/`. The mode runs a structured
 
 ## Step 1: Dialog
 
-Ask the questions in order. Use plain chat for free-text, a multiple-choice question for fixed options. Do NOT write any file until Step 2 confirms.
+Ask the questions in order, skipping answers already supplied in the request or during onboarding. Use plain chat for free-text, a multiple-choice question for fixed options. Do NOT write any file until Step 2 confirms.
 
 ### 1.1 Intent
 Free-text: *"What are you trying to mock up? (one or two sentences describing the goal)"*

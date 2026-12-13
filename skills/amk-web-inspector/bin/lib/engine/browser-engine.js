@@ -86,9 +86,9 @@ class BrowserEngine {
           '',
           'Web Inspector runtime is not installed.',
           '',
-          'Initialize the bundled runtime:',
+          'After approval, initialize the bundled runtime:',
           '',
-          `  node ${INIT_SCRIPT}`,
+          `  node "${INIT_SCRIPT}" --install`,
           '',
         ].join('\n'),
       ];
@@ -98,7 +98,7 @@ class BrowserEngine {
       [
         '',
         `Web Inspector runtime is incomplete: ${name} is missing.`,
-        `Run: node ${INIT_SCRIPT}`,
+        `After approval, run: node "${INIT_SCRIPT}" --force`,
         '',
       ].join('\n'),
     ];

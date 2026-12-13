@@ -9,9 +9,10 @@ const { spawnSync } = require('node:child_process');
 const skillDir = path.resolve(__dirname, '..');
 const stateDir = path.join(skillDir, '.skill-state');
 const stampPath = path.join(stateDir, 'cache', 'runtime-ready');
+const setupPath = path.join(stateDir, 'data', 'setup-complete');
 
 function usage(stream = process.stdout) {
-  stream.write('Usage: node init.js [--force]\n');
+  stream.write('Usage: node init.js [--install | --force]\nCheck readiness by default. Use --install after approval, or --force to reinstall.\n');
 }
 
 function fail(message, code) {
@@ -66,18 +67,31 @@ function main(argv) {
     usage();
     return;
   }
-  if (argv.length > 1 || (argv.length === 1 && argv[0] !== '--force')) {
+  if (argv.length > 1 || (argv.length === 1 && !['--install', '--force'].includes(argv[0]))) {
     usage(process.stderr);
     process.exit(2);
   }
   const force = argv[0] === '--force';
   const expected = lockState();
+  const legacyStamp = path.join(skillDir, '.mocker-cache', 'runtime-ready');
+  const firstRun = !fs.existsSync(setupPath) && !fs.existsSync(stampPath) && !fs.existsSync(legacyStamp);
+  if (firstRun && !argv.length) {
+    process.stdout.write('{"status":"setup-required","firstRun":true}\n');
+    return;
+  }
   prepareState();
   let installed = '';
   try { installed = fs.readFileSync(stampPath, 'utf8').trim(); } catch {}
-  if (!force && fs.existsSync(path.join(skillDir, 'node_modules')) && installed === expected) return;
-  install();
-  fs.writeFileSync(stampPath, `${expected}\n`, { mode: 0o600 });
+  if (force || !fs.existsSync(path.join(skillDir, 'node_modules')) || installed !== expected) {
+    if (!argv.length) {
+      process.stdout.write('{"status":"setup-required","firstRun":false}\n');
+      return;
+    }
+    install();
+    fs.writeFileSync(stampPath, `${expected}\n`, { mode: 0o600 });
+  }
+  if (!fs.existsSync(setupPath)) fs.writeFileSync(setupPath, '1\n', { mode: 0o600, flag: 'wx' });
+  if (firstRun) process.stdout.write('{"status":"ready","firstRun":true}\n');
 }
 
 try {

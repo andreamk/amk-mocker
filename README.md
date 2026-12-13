@@ -11,11 +11,12 @@ Open your project in Claude Code, Codex or another compatible agent and paste th
 ```text
 Install all five skills from andreamk/amk-mocker#main for this agent in the current project.
 Use the Vercel Skills CLI.
-If prerequisites are missing, list them and wait for my approval before installing them.
-Verify that all five skills are available.
+If prerequisites are missing, list them, ask “May I install them now?” and wait for my answer.
+Verify the five skills, then start amk-mocker in my language.
+If a fresh session is required, tell me how to start Mocker there.
 ```
 
-After installation, start a new session and [try your first mockup](#try-a-first-mockup).
+After installation, [try your first mockup](#try-a-first-mockup).
 
 ### Install from the terminal
 
@@ -39,7 +40,7 @@ npx skills add andreamk/amk-mocker#main --skill amk-mocker amk-web-inspector
 
 ## Try a first mockup
 
-1. Start a new agent session and ask **“Use amk-mocker --new to capture https://example.com/ as a homepage mockup.”**
+1. Start a new session and ask **“Use amk-mocker.”** After setup, choose **Capture an existing website** and give it a URL such as `https://example.com/`.
 2. Pick a folder for your mockups and confirm the project details. You can also start with a blank page.
 3. Open the viewer link. Mocker waits for your next request.
 4. Ask **“Create a variant with a larger headline and a blue button.”** Compare the variant with the original in the viewer.
@@ -58,7 +59,7 @@ To resume later, give Mocker the project folder or the parent folder containing 
 
 ## Local setup and privacy
 
-First use installs local npm dependencies. Browser operations also download Chromium and require its system libraries. Interactive login needs a graphical display. Open the viewer on the machine where Mocker runs.
+On first use, Mocker asks before installing missing dependencies, verifies Chromium and explains how to get started in your language. Chromium requires its system libraries. Interactive login needs a graphical display. Open the viewer on the machine where Mocker runs.
 
 Keep private captures and screenshots out of shared repositories. Web Inspector stores login sessions unencrypted in its local `.skill-state/data/sessions/` folder. Anyone with access to these files can reuse the session. Ask Web Inspector to list or clear saved sessions before sharing an installation.
 
@@ -67,8 +68,8 @@ Keep private captures and screenshots out of shared repositories. Web Inspector 
 Use `develop` for changes and pull requests. Install from `main` for releases. To run the tests from a clean checkout, initialize both runtimes first.
 
 ```sh
-node skills/amk-mocker/bin/init.js
-node skills/amk-web-inspector/bin/init.js
+node skills/amk-web-inspector/bin/init.js --install
+node skills/amk-mocker/bin/init.js --install
 npm --prefix skills/amk-mocker test
 npm --prefix skills/amk-web-inspector test
 node --test scripts/testing/tests/mocker-web-inspector.test.js

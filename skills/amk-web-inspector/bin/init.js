@@ -15,7 +15,7 @@ const { CachePaths } = require('./lib/config/paths');
 const stampPath = path.join(CachePaths.cacheDir, 'runtime-ready');
 
 function usage(stream = process.stdout) {
-  stream.write('Usage: node init.js [--force]\n');
+  stream.write('Usage: node init.js [--install | --force]\n');
 }
 
 function fail(message, code) {
@@ -88,7 +88,7 @@ async function main(argv) {
     usage();
     return;
   }
-  if (argv.length > 1 || (argv.length === 1 && argv[0] !== '--force')) {
+  if (argv.length > 1 || (argv.length === 1 && !['--install', '--force'].includes(argv[0]))) {
     usage(process.stderr);
     process.exit(2);
   }
@@ -111,6 +111,10 @@ async function main(argv) {
     return;
   }
 
+  if (!argv.length) {
+    process.stdout.write('{"status":"setup-required"}\n');
+    return;
+  }
   run('npm', ['ci', '--prefix', skillDir]);
   const playwrightArgs = ['--no-install', '--prefix', skillDir, 'playwright', 'install'];
   if (force) playwrightArgs.push('--force');

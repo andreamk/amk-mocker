@@ -12,7 +12,9 @@ Example: `Use amk-mocker --new to prototype a new navigation layout`.
 
 Start with a folder or let Mocker ask for one. A folder containing `descriptor.json` opens directly as `mockup_dir`, with its parent as `mockups_root`. Otherwise, choose a mockup from the folder or create one. Mocker remembers the selection only in this conversation. For captures, `--new` records the URL, description and login requirement (`auth`) for each page in that mockup’s `descriptor.json`.
 
-Mocker requires Node.js 24.15+ (24.x) or 26+, npm and [Web Inspector](web-inspector.md) 2.0.0 or later. Only browser operations start Chromium. Mocker stores its dependency stamp in `.skill-state/cache/runtime-ready`. Initialization recreates it if missing.
+Mocker requires Node.js 24.15+ (24.x) or 26+, npm and [Web Inspector](web-inspector.md) 2.1.0 or later. On first use, Mocker asks before installing dependencies and verifies Chromium through Web Inspector. After setup, it explains how local captures and variants work in your language and offers to capture, start blank or open a project.
+
+The readiness check uses `.skill-state/cache/runtime-ready`. A separate `.skill-state/data/setup-complete` marker keeps the welcome from repeating after cache cleanup or a dependency update.
 
 ## Result and scope
 
