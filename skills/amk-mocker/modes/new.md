@@ -2,19 +2,36 @@
 
 Create the original local copy only. Reuse the folder, URLs and answers already given. Never ask about goals, style, colors, inspiration or planned changes during creation. Keep any design ideas the user volunteers for later discussion.
 
-## Step 1: Identify the pages
+## Step 1: Collect missing details in one message
 
-- **Capture.** A supplied target URL selects capture. If the scope is unclear, ask “Just this page, or which other pages should I include?” Accept URLs or page names. Resolve names against the site or web app and confirm the actual selection in Step 2. Never expand a single URL to the entire site automatically.
-- **Blank.** Use the requested page names, or start with one blank page called “Page 1”.
-- **Unspecified.** Ask “Which URL should I capture, or would you like to start with a blank page?”
+Send **one message** in the user's language with all remaining items together. Omit answered items. Skip to confirmation if everything is known. For a capture, use this example:
 
-Accept HTTP(S) URLs without embedded credentials. Use the page title, a supplied label or the URL as the description. If login requirements are unclear, ask about access together with page selection or confirmation. Mark protected pages with `auth: true` before capture.
+> **Let's set up your mockup**
+>
+> - **Pages** — Which pages should I capture together in this mockup? Send one or more URLs.
+> - **Access** — Which pages, if any, require login?
+> - **JavaScript** — Keep JavaScript or remove it (recommended)?
+> - **Location** — I'll use `<working-directory>/mockups/` unless you prefer another folder.
+> - **Project name** — I'll suggest a name unless you provide one.
+
+- If the user gave one URL without specifying scope, replace the Pages line with “Capture just <URL> or include other pages in the same mockup?” Accept additional URLs or page names. Resolve names against the site or web app. Never expand a single URL to the entire site automatically.
+- For a blank start, ask which blank pages to create together. Keep location and name in the same message. Omit access and JavaScript. Default to one page named “Page 1”.
+- If the starting state is unknown, offer capture or blank in the Pages line. Request URLs or blank page names and label access and JavaScript as capture-only.
+- Use the actual working directory in the location suggestion. Reuse a known folder. If the reply is partial, show defaults for unanswered options in the confirmation. Ask again only for missing required information, such as a capture URL.
+
+Accept HTTP(S) URLs without embedded credentials. Use the page title, a supplied label or the URL as the description. Mark protected pages with `auth: true`. Resolve the folder with `project-info --folder "<path>" --root-only` as described in the router.
 
 ## Step 2: Confirm once
 
 Generate the project name from the first hostname or blank page name unless the user supplied a name. Use lowercase ASCII letters, digits and hyphens, up to 40 characters. Fall back to `mockup`. The destination is `<mockups_root>/<YYYYMMDD-HHMM>_<slug>/` using UTC.
 
-Show a short summary with the destination and selected pages. Group long lists by section with counts. Mention login or JavaScript only when relevant. Ask “Create this mockup?” Accept corrections or cancellation. Never print the descriptor or ask separately about the name, JavaScript or references. Wait for confirmation before capture or writing any project files.
+Show the destination and the proposed `descriptor.json` as formatted JSON, including the name, all pages, login flags and JavaScript choice. Offer **Create / Edit / Cancel** together.
+
+- **Create** — proceed with the confirmed settings.
+- **Edit** — apply the requested corrections and show the updated confirmation. Ask what to change only if unspecified.
+- **Cancel** — stop without writing files.
+
+Wait for confirmation before capturing pages or writing any project files.
 
 ## Step 3: Execution
 
@@ -41,6 +58,6 @@ Show a short summary with the destination and selected pages. Group long lists b
 
 ## Descriptor
 
-Use the [descriptor template](../templates/descriptor.template.json) internally. Keep `intent` empty and `references` as `[]` unless supplied explicitly. Set `capture` to a boolean. Leave `with_js` false unless the user explicitly requests JavaScript for a capture.
+Use the [descriptor template](../templates/descriptor.template.json) internally. Keep `intent` empty and `references` as `[]` unless supplied explicitly. Set `capture` to a boolean. For capture, set `with_js` to the confirmed choice (default `false`). Pass `--with-js` only when true. For blank pages always use `false`.
 
 Keep pages in selection order. Each entry maps to `master/page<i>.html`, starting at 1. For blank pages use an empty URL and `auth: false`.

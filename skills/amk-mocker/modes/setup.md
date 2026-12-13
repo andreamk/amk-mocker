@@ -37,4 +37,4 @@ Only when installation returns `status: ready` with `firstRun: true`, show this 
 > - Start from a blank page
 > - Open an existing mockup
 
-A URL given in reply selects capture. Reuse it and ask for the folder only if unknown. If the user already chose an action, skip the menu and continue with that action. Route capture and blank to `--new` with the starting state already selected. Route an existing project to `--set`. Reuse supplied answers and ask only for missing inputs.
+Skip the menu if the user already chose an action. A URL selects capture. For capture or a blank start, go directly to the [single setup message](new.md) with the choice and any supplied answers. For an existing project, follow `--set`.

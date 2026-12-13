@@ -18,7 +18,7 @@ The readiness check uses `.skill-state/cache/runtime-ready`. A separate `.skill-
 
 ## Result and scope
 
-Mocker generates the project name and strips JavaScript from the local copy unless you ask to keep it. You can confirm the pages without choosing a design direction.
+Mocker asks for missing details in one message. You can capture multiple pages together, specify which require login and choose whether to keep JavaScript. Review the proposed name, location and settings, then choose **Create**, **Edit** or **Cancel**. Design decisions come after creation.
 
 Creation ends with a viewer link and a question about what to do next, even when a design request started the dialog. Request the first change in a follow-up message.
 

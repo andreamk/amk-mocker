@@ -33,7 +33,9 @@ node "<skill-dir>/bin/init.js"
 
 When the user supplies a URL to work on without an active mockup, treat it as `--new` with capture selected. A blank start also selects `--new`. During creation, ask only for missing setup details. Save design questions and suggestions for the conversation after the viewer opens.
 
-For `--new`, `--set` or a plain request without an active mockup, use the supplied folder or ask “Which folder should I use?” in the user's language. Run from the user's working directory:
+For `--new`, go straight to the [single setup message](modes/new.md). Include the folder there and resolve it before confirmation. Never ask for it separately.
+
+For `--set` or another request without an active mockup, use the supplied folder or ask “Which folder should I use?” in the user's language. Resolve folders from the user's working directory:
 
 ```bash
 node "<skill-dir>/bin/mocker.js" project-info --folder "<path>"
