@@ -1,65 +1,37 @@
 # Mocker — New mode
 
-Creates a new mockup project under `<mockups_root>/`. The mode runs a structured dialog to collect the project metadata, then writes `descriptor.json` and populates `master/` with either captured pages or valid empty HTML skeletons.
+Create the original local copy only. Reuse the folder, URLs and answers already given. Never ask about goals, style, colors, inspiration or planned changes during creation. Keep any design ideas the user volunteers for later discussion.
 
-## Step 1: Dialog
+## Step 1: Collect missing details in one message
 
-Ask the questions in order, skipping answers already supplied in the request or during onboarding. Use plain chat for free-text, a multiple-choice question for fixed options. Do NOT write any file until Step 2 confirms.
+Send **one message** in the user's language with all remaining items together. Omit answered items. Skip to confirmation if everything is known. For a capture, use this example:
 
-### 1.1 Intent
-Free-text: *"What are you trying to mock up? (one or two sentences describing the goal)"*
+> **Let's set up your mockup**
+>
+> - **Pages** — Which pages should I capture together in this mockup? Send one or more URLs.
+> - **Access** — Which pages, if any, require login?
+> - **JavaScript** — Keep JavaScript or remove it (recommended)?
+> - **Location** — I'll use `<working-directory>/mockups/` unless you prefer another folder.
+> - **Project name** — I'll suggest a name unless you provide one.
 
-### 1.2 Capture or blank
-Multiple-choice question, header `Starting state`, options:
-- `Capture from URL` (recommended for most cases)
-- `Start blank`
+- If the user gave one URL without specifying scope, replace the Pages line with “Capture just <URL> or include other pages in the same mockup?” Accept additional URLs or page names. Resolve names against the site or web app. Never expand a single URL to the entire site automatically.
+- For a blank start, ask which blank pages to create together. Keep location and name in the same message. Omit access and JavaScript. Default to one page named “Page 1”.
+- If the starting state is unknown, offer capture or blank in the Pages line. Request URLs or blank page names and label access and JavaScript as capture-only.
+- Use the actual working directory in the location suggestion. Reuse a known folder. If the reply is partial, show defaults for unanswered options in the confirmation. Ask again only for missing required information, such as a capture URL.
 
-### 1.3 Pages
-A mockup project can hold several pages that share the same CSS/assets — useful when the work spans components scattered across pages. Collect the project's pages for both starting states; every declared page becomes `master/page1.html`, `master/page2.html`, … in the order given.
+Accept HTTP(S) URLs without embedded credentials. Use the page title, a supplied label or the URL as the description. Mark protected pages with `auth: true`. Resolve the folder with `project-info --folder "<path>" --root-only` as described in the router.
 
-**Capture from URL:** ask the user, in plain chat, to list one page per line as `url — description`:
+## Step 2: Confirm once
 
-> *"Which page(s) of the project do you want to work on? List one per line as `url — description`. I'll capture them into the same mockup."*
+Generate the project name from the first hostname or blank page name unless the user supplied a name. Use lowercase ASCII letters, digits and hyphens, up to 40 characters. Fall back to `mockup`. The destination is `<mockups_root>/<YYYYMMDD-HHMM>_<slug>/` using UTC.
 
-Accept HTTP(S) URLs without embedded credentials. Use the URL as the default description. Ask which pages require login if unspecified. Record each page as `{ url, description, auth }`, with `auth` set to `true` only for pages that require login.
+Show the destination and the proposed `descriptor.json` as formatted JSON, including the name, all pages, login flags and JavaScript choice. Offer **Create / Edit / Cancel** together.
 
-**Start blank:** ask the user to list one page description per line:
+- **Create** — proceed with the confirmed settings.
+- **Edit** — apply the requested corrections and show the updated confirmation. Ask what to change only if unspecified.
+- **Cancel** — stop without writing files.
 
-> *"Which blank page(s) should the project start with? List one description per line (for example `Home` or `Home` / `Project detail`)."*
-
-Parse each line into `{ url: "", description, auth: false }`. If the user provides no pages, default to `[{ "url": "", "description": "Page 1", "auth": false }]`. The creator writes a valid empty HTML skeleton for every entry; blank means an empty baseline page, never a `master/` directory with no pages.
-
-Declare all pages during creation.
-
-### 1.4 Include JavaScript *(only if Capture from URL)*
-Multiple-choice question, header `Include JS`, options:
-- `No, strip JS (default)` — safer; the standalone copy has no scripts and won't try to call the server.
-- `Yes, include JS` — keeps the captured `.js` files and `<script>` tags. Use only when the design depends on JS-driven interactions.
-
-### 1.5 References
-Free-text: *"URLs or sources to draw inspiration from? (one per line, or 'none')"*
-
-If the user answers `none` or empty, store as `[]`.
-
-### 1.6 Slug
-Propose a kebab-case slug derived from intent (lowercase, hyphens, ASCII only, max 40 chars). Ask: *"Use this slug or pick another? Proposed: `<slug>`"* Accept overrides. Re-sanitise: must match `[a-z0-9-]+`.
-
-## Step 2: Confirmation summary
-
-Print the proposed `descriptor.json` (pretty-printed) and the target `mockup_dir`:
-
-```
-<mockups_root>/<YYYYMMDD-HHMM>_<slug>/
-```
-
-Compute `<YYYYMMDD-HHMM>` in UTC now.
-
-Then a multiple-choice question, header `Confirm`, options:
-- `Create`
-- `Edit something` — re-open one of the dialog steps. Ask which (intent, capture/blank, pages, with-js, references, slug). After editing, loop back to Step 2.
-- `Cancel`
-
-If `Cancel`: print `Aborted. No files written.` and stop.
+Wait for confirmation before capturing pages or writing any project files.
 
 ## Step 3: Execution
 
@@ -84,26 +56,8 @@ If `Cancel`: print `Aborted. No files written.` and stop.
 4. If the command exits non-zero, report stderr and stop.
 5. Activate `<timestamp>_<slug>` using the **activate tool** and its `--new` reply. Stop and wait for the user's next message. The project intent is context only. Never start a variant during `--new`.
 
-## descriptor.json schema
+## Descriptor
 
-```json
-{
-  "slug": "<kebab-case slug>",
-  "created_at": "<ISO 8601 UTC timestamp>",
-  "intent": "<one or two sentences from dialog step 1.1>",
-  "pages": [
-    { "url": "<page URL>", "description": "<what this page is, from dialog step 1.3>", "auth": false }
-  ],
-  "references": ["<from dialog step 1.5, or [] if none>"],
-  "capture": true,
-  "with_js": false,
-  "notes": ""
-}
-```
+Use the [descriptor template](../templates/descriptor.template.json) internally. Keep `intent` empty and `references` as `[]` unless supplied explicitly. Set `capture` to a boolean. For capture, set `with_js` to the confirmed choice (default `false`). Pass `--with-js` only when true. For blank pages always use `false`.
 
-Field rules:
-
-- `pages` is an ordered, non-empty array; entry `i` maps to `master/page<i>.html`. When `capture` is `false`, each entry uses `url: ""`; if the user declares no targets, use one default `{ "url": "", "description": "Page 1", "auth": false }` entry.
-- `with_js` is `false` when `capture` is `false`.
-- `notes` starts as empty string `""`; reserved for later free-form annotations.
-- `references` is a JSON array. If the user provides no entries, write `[]`.
+Keep pages in selection order. Each entry maps to `master/page<i>.html`, starting at 1. For blank pages use an empty URL and `auth: false`.

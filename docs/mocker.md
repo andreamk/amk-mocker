@@ -6,7 +6,7 @@ Create and explore standalone visual mockups, variants and a local viewer. The [
 
 Use `--new` to create a captured or blank mockup project, `--fork` to branch from a master or variant, and `--set` to select the active mockup. A plain prompt discusses or modifies the active mockup; `--help` lists these operations.
 
-Example: `Use amk-mocker --new to prototype a new navigation layout`.
+Example: `Use amk-mocker to capture https://example.com/`.
 
 ## Configuration and prerequisites
 
@@ -17,6 +17,8 @@ Mocker requires Node.js 24.15+ (24.x) or 26+, npm and [Web Inspector](web-inspec
 The readiness check uses `.skill-state/cache/runtime-ready`. A separate `.skill-state/data/setup-complete` marker keeps the welcome from repeating after cache cleanup or a dependency update.
 
 ## Result and scope
+
+Mocker asks for missing details in one message. You can capture multiple pages together, specify which require login and choose whether to keep JavaScript. Review the proposed name, location and settings, then choose **Create**, **Edit** or **Cancel**. Design decisions come after creation.
 
 Creation ends with a viewer link and a question about what to do next, even when a design request started the dialog. Request the first change in a follow-up message.
 

@@ -25,7 +25,7 @@ Only when installation returns `status: ready` with `firstRun: true`, show this 
 
 > **AMK Mocker is ready!**
 >
-> Try design ideas without changing your live website or its source code.
+> Try design ideas without changing your live site, web app or source code.
 >
 > 1. **Capture** — Choose the pages you want to work on. Mocker saves a local copy of their HTML, styles, images and fonts.
 > 2. **Customize** — Describe a change in your own words. Mocker edits a local copy called a variant and keeps the original capture intact.
@@ -33,8 +33,8 @@ Only when installation returns `status: ready` with `firstRun: true`, show this 
 >
 > **How would you like to get started?**
 >
-> - Capture an existing website
+> - Capture an existing website or web app
 > - Start from a blank page
 > - Open an existing mockup
 
-Wait for the choice before asking for the folder. If the user already chose an action, skip the menu and continue with that action. Route capture and blank to `--new` with the starting state already selected. Route an existing project to `--set`. Reuse supplied answers and ask only for missing inputs.
+Skip the menu if the user already chose an action. A URL selects capture. For capture or a blank start, go directly to the [single setup message](new.md) with the choice and any supplied answers. For an existing project, follow `--set`.
