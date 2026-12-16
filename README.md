@@ -1,6 +1,10 @@
 # AMK Mocker
 
-Capture a website or web app, or start with a blank page. Ask your coding agent to try a design change, then compare the result with the original in a local viewer. Your application stays untouched.
+AMK Mocker is an open-source skill for creating and refining mockups through conversation with your coding agent. Capture one or more pages from a website or web app, or start from scratch. Compare variants locally without changing the original project.
+
+**[User guide](https://mocker.amkdeveloper.com/)** · **[Install](#install)**
+
+[![Folio in Diff view. The original is on the left, the variant on the right, and the center highlights changes to the heading, amounts and card corners.](docs/assets/viewer-micro-diff.png)](https://mocker.amkdeveloper.com/#compare)
 
 ## Install
 
