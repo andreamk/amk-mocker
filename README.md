@@ -2,13 +2,13 @@
 
 AMK Mocker is an open-source skill for creating and refining mockups through conversation with your coding agent. Capture one or more pages from a website or web app, or start from scratch. Compare variants locally without changing the original project.
 
-**[User guide](https://mocker.amkdeveloper.com/)** · **[Install](#install)**
+**[User guide](https://mocker.amkdeveloper.com/)** · **[Install](#install)** · **[Security](SECURITY.md)**
 
 [![Folio in Diff view. The original is on the left, the variant on the right, and the center highlights changes to the heading, amounts and card corners.](docs/assets/viewer-micro-diff.png)](https://mocker.amkdeveloper.com/#compare)
 
 ## Install
 
-Use [official releases](https://github.com/andreamk/amk-mocker/releases) from `andreamk/amk-mocker`. Choose a release marked **Immutable**. If none is available, wait for the first verified release. Other sources can use the same skill names. See [Security](SECURITY.md) for verification and reporting.
+Use [official releases](https://github.com/andreamk/amk-mocker/releases) from `andreamk/amk-mocker`. Choose a release marked **Immutable**. Check the [official source](SECURITY.md#check-the-source-before-installing) before installing.
 
 ### Ask your coding agent
 
@@ -33,7 +33,14 @@ Use Node.js 24.15+ on the 24.x line, or Node.js 26+, with npm and npx. Copy the 
 
 ### Download the ZIP
 
-Download the attached `amk-mocker.zip`. Follow the [verification steps](SECURITY.md#verify-a-download) before extracting it. Copy the five folders from `skills/` into your agent's project skills directory.
+Download the attached `amk-mocker.zip` from the selected release. In the download directory, replace `TAG` with the exact release tag and run both checks with GitHub CLI.
+
+```sh
+gh release verify TAG -R andreamk/amk-mocker
+gh release verify-asset TAG amk-mocker.zip -R andreamk/amk-mocker
+```
+
+Stop if either check fails. Once both pass, extract the verified ZIP and copy the five folders from `skills/` into your agent's project skills directory.
 
 ## Try a first mockup
 

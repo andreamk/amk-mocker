@@ -1,22 +1,31 @@
-# Security
+# Security at AMK Mocker
 
-The official repository is [andreamk/amk-mocker](https://github.com/andreamk/amk-mocker). Start from its [releases](https://github.com/andreamk/amk-mocker/releases) or the [project website](https://mocker.amkdeveloper.com/). Check the full owner and repository even if a listing ranks highly or shows a passing scan.
+## Check the source before installing
 
-## Verify a download
+The official repository is [andreamk/amk-mocker](https://github.com/andreamk/amk-mocker). Check both the owner and the repository in the installation command your agent proposes. A skill name, ranking or scanner badge alone cannot establish who published it.
 
-Choose an immutable release. Download the attached `amk-mocker.zip` and replace `TAG` below with the exact release tag. Run both checks with GitHub CLI in the download directory before extracting anything.
+The [skills directory](skills/) contains the five official skills. Each folder includes a `SKILL.md` file that describes what the agent should do. Review those instructions and the scripts they invoke before granting access to private projects.
 
-```sh
-gh release verify TAG -R andreamk/amk-mocker
-gh release verify-asset TAG amk-mocker.zip -R andreamk/amk-mocker
-```
+## Installation and dependencies
 
-Stop if either command fails. The automatically generated source archives are outside this verification process. A match confirms that the file came from the release. Review the instructions and code before granting access to private data.
+The setup instructions ask for your permission before installing missing packages or Chromium. Mocker and Web Inspector pin their direct npm dependencies to exact versions. Both use `npm ci` to install the dependency tree recorded in their lockfiles. npm checks downloaded packages against the recorded integrity hashes.
 
-For CLI installation, check that the source is `andreamk/amk-mocker@` followed by the full 40-character commit associated with the release tag. The CLI version and skill names should be explicit. Release notes can still be edited after publication. Use the verified ZIP if you cannot check the command.
+You can inspect the [Mocker lockfile](skills/amk-mocker/package-lock.json) and the [Web Inspector lockfile](skills/amk-web-inspector/package-lock.json) alongside the code.
 
-## Report a problem
+## Private pages and local files
 
-Use [private vulnerability reporting](https://github.com/andreamk/amk-mocker/security/advisories/new) when available. Otherwise email [the maintainer](mailto:a.leoni@amkdeveloper.com). Include the affected tag or commit, operating system, agent, impact and a minimal reproduction. Remove tokens, cookies, session files and private captures. Keep sensitive details out of public issues.
+The [Mocker viewer](skills/amk-mocker/bin/lib/viewer/viewer-server.js) listens on the loopback address `127.0.0.1`. Open it on the machine running Mocker. Captures and screenshots can contain private page content. Review them before sharing a mockup.
 
-If you encounter a suspected copy, include its listing URL and source without installing it. You can also [notify Vercel](https://vercel.com/contact/security). Stop using a suspicious installation until you establish its origin.
+For pages that require authentication, mark the URL as protected with `--protected-url`. [Web Inspector](docs/web-inspector.md) checks for a matching session and stops if it cannot validate access. Sign in through the browser window and keep passwords out of chat.
+
+Web Inspector stores reusable browser sessions in its local `.skill-state/data/sessions/` directory. On systems with POSIX permissions, it requests owner-only access for session directories (`0700`) and files (`0600`). Anyone who can read a session file may be able to use that session. Before sharing an installation, ask Web Inspector to list saved sessions, preview which ones it would remove and clear the relevant entries.
+
+## Repository safeguards
+
+GitHub secret scanning checks the repository for supported credential patterns. Push protection can block a push that contains a detected secret. The [repository ignore rules](.gitignore) exclude local session data, dependency folders, environment files and capture directories from routine Git operations.
+
+## Report a security issue
+
+Email [Andrea Leoni](mailto:a.leoni@amkdeveloper.com) privately. Include the affected skill and version or commit, your operating system and coding agent, the impact and the smallest set of steps that reproduces the problem. Remove credentials, cookies, session files and private page content from your report.
+
+For a suspected copy, send the listing URL and the source it advertises. You can also [report the listing to Vercel](https://vercel.com/contact/security). Leave the suspected copy uninstalled.
