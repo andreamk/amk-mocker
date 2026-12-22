@@ -56,7 +56,8 @@ test('imports a real multi-page Web Inspector capture', async (t) => {
   fs.symlinkSync(path.join(INSPECTOR_DIR, 'node_modules'), path.join(inspector, 'node_modules'), 'junction');
   const server = http.createServer((request, response) => {
     response.writeHead(200, { 'content-type': 'text/html' });
-    response.end(`<!doctype html><title>${request.url}</title><main>Captured</main>`);
+    const title = request.url === '/one' ? 'First page' : 'Second page';
+    response.end(`<!doctype html><title>${title}</title><main>Captured</main>`);
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   t.after(() => new Promise((resolve) => server.close(resolve)));
