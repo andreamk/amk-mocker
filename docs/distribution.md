@@ -24,7 +24,7 @@ The builder checks skill names, file types, npm version pins and registry integr
 
 ## Publish
 
-1. Review the changelog, skill versions and the Vercel CLI version in `scripts/distribution/draft.py`. Merge through `develop` into `main`. Wait for **Security Checks** to pass on the push to that exact commit. Investigate any security alerts.
+1. Review the skill versions and the Vercel CLI version in `scripts/distribution/draft.py`. Merge through `develop` into `main`. Wait for **Security Checks** to pass on the push to that exact commit. Investigate any security alerts.
 2. From a clean checkout of that commit, authenticate GitHub CLI with a maintainer account. Run `python3 -B scripts/distribution/draft.py v2.1.2` with the intended new version. This creates an unpublished draft. It checks repository settings, requires a successful run and compares the downloaded ZIP byte for byte with the local build. If the artifact expired, rerun the workflow on the same commit.
 3. Verify the draft target, new tag, attached ZIP and installation commands against the reviewed commit. Add release highlights. Confirm immutability is still enabled before publishing. GitHub locks the tag and assets upon publication and generates the [release attestation](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases).
 4. Download the published asset and follow [the verification steps](../README.md#download-the-zip). Update the separately maintained website prompt, terminal commands and ZIP link from this release. Check both installation methods in a clean project. Leave the previous release available for users who need to roll back.

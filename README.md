@@ -81,4 +81,4 @@ npm --prefix skills/amk-web-inspector test
 node --test scripts/testing/tests/mocker-web-inspector.test.js
 ```
 
-[Andrea Leoni](https://amkdeveloper.com/) · [MIT License](LICENSE) · [Changelog](CHANGELOG.md)
+[Andrea Leoni](https://amkdeveloper.com/) · [MIT License](LICENSE)
