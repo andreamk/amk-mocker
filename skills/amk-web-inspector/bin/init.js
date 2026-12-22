@@ -115,7 +115,7 @@ async function main(argv) {
     process.stdout.write('{"status":"setup-required"}\n');
     return;
   }
-  run('npm', ['ci', '--prefix', skillDir]);
+  run('npm', ['ci', '--ignore-scripts', '--prefix', skillDir]);
   const playwrightArgs = ['--no-install', '--prefix', skillDir, 'playwright', 'install'];
   if (force) playwrightArgs.push('--force');
   playwrightArgs.push('chromium');
