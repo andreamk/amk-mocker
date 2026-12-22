@@ -46,10 +46,14 @@ class HtmlRewriter {
 
   #rewriteAttr($el, attr) {
     const value = $el.attr(attr);
-    if (!value || value.startsWith('data:') || value.startsWith('#') || value.startsWith('javascript:')) return;
-    let abs;
-    try { abs = new URL(value, this.#pageUrl).toString(); } catch { return; }
-    const local = this.#assets.localFor(abs);
+    if (!value || value.trimStart().startsWith('#')) return;
+    const url = URL.parse(value, this.#pageUrl);
+    if (url?.protocol === 'data:') return;
+    if (!url || !['http:', 'https:'].includes(url.protocol)) {
+      $el.removeAttr(attr);
+      return;
+    }
+    const local = this.#assets.localFor(url.href);
     if (!local) return;
     $el.attr(attr, `./${local}`);
   }

@@ -34,3 +34,19 @@ test('emits form-control text unescaped', () => {
   const markdown = PageReader.toMarkdown('<p><wi-field data-text="[x]">[x]</wi-field> Done_now</p>');
   assert.equal(markdown, '[x] Done\\_now');
 });
+
+test('escapes literal backslashes and parentheses in Markdown link destinations', () => {
+  const html = String.raw`<a href="docs\(draft)">Draft</a>`;
+  assert.equal(PageReader.toMarkdown(html), String.raw`[Draft](docs\\\(draft\))`);
+});
+
+test('preserves escaped Markdown and literal backslashes before table separators', () => {
+  const html = String.raw`<table><tr><td>a\|b</td><td>c_d|e</td></tr></table>`;
+  assert.equal(PageReader.toMarkdown(html), String.raw`| a\\\|b | c\_d\|e |
+| --- | --- |`);
+});
+
+test('keeps an already escaped field separator inside a single table cell', () => {
+  const html = String.raw`<table><tr><td><wi-field data-text="x\|y">x\|y</wi-field></td></tr></table>`;
+  assert.equal(PageReader.toMarkdown(html), '| x\\|y |\n| --- |');
+});
