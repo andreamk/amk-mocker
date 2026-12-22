@@ -53,7 +53,7 @@ function lockState() {
 }
 
 function install() {
-  const result = spawnSync('npm', ['ci', '--prefix', skillDir], {
+  const result = spawnSync('npm', ['ci', '--ignore-scripts', '--prefix', skillDir], {
     cwd: skillDir,
     stdio: ['ignore', process.stderr, process.stderr],
   });

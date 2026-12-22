@@ -8,13 +8,18 @@ AMK Mocker is an open-source skill for creating and refining mockups through con
 
 ## Install
 
+Use [official releases](https://github.com/andreamk/amk-mocker/releases) from `andreamk/amk-mocker`. Choose a release marked **Immutable**. If none is available, wait for the first verified release. Other sources can use the same skill names. See [Security](SECURITY.md) for verification and reporting.
+
 ### Ask your coding agent
 
 Open your project in Claude Code, Codex or another compatible agent and paste this prompt.
 
 ```text
-Install all five skills from andreamk/amk-mocker#main for this agent in the current project.
-Use the Vercel Skills CLI.
+Install AMK Mocker for this agent in the current project.
+Use only https://github.com/andreamk/amk-mocker/releases and select the latest stable immutable release.
+Verify that its install command pins the skills CLI version and the full release commit in andreamk/amk-mocker.
+Install only amk-mocker, amk-web-inspector, amk-web-content, amk-dom-inspector and amk-capture-screenshot.
+Stop if the source, release commit or skill list cannot be verified. Never substitute search results.
 If prerequisites are missing, list them, ask “May I install them now?” and wait for my answer.
 Verify the five skills, then start amk-mocker in my language.
 If a fresh session is required, tell me how to start Mocker there.
@@ -24,23 +29,11 @@ After installation, [try your first mockup](#try-a-first-mockup).
 
 ### Install from the terminal
 
-Use Node.js 24.15+ on the 24.x line, or Node.js 26+, with npm and npx. Run this command in the project where you want the skills available.
-
-```sh
-npx skills add andreamk/amk-mocker#main --skill '*'
-```
-
-Choose your agent when prompted. Add `-g` to install for your user account across projects.
-
-Mocker and the three browser shortcuts require `amk-web-inspector`. If you only want Mocker and its dependency, use this command.
-
-```sh
-npx skills add andreamk/amk-mocker#main --skill amk-mocker amk-web-inspector
-```
+Use Node.js 24.15+ on the 24.x line, or Node.js 26+, with npm and npx. Copy the five-skill command or the smaller Mocker and Web Inspector command from the [release notes](https://github.com/andreamk/amk-mocker/releases/latest). Check the repository and commit against the release tag. Run it in your project and choose your agent. To upgrade, repeat with the new verified release.
 
 ### Download the ZIP
 
-[Download the main branch ZIP](https://github.com/andreamk/amk-mocker/archive/refs/heads/main.zip), extract it and copy all five folders from `skills/` into your agent's skills directory.
+Download the attached `amk-mocker.zip`. Follow the [verification steps](SECURITY.md#verify-a-download) before extracting it. Copy the five folders from `skills/` into your agent's project skills directory.
 
 ## Try a first mockup
 
@@ -69,7 +62,7 @@ Keep private captures and screenshots out of shared repositories. Web Inspector 
 
 ## Development
 
-Use `develop` for changes and pull requests. Install from `main` for releases. To run the tests from a clean checkout, initialize both runtimes first.
+Use `develop` for changes and pull requests. See [distribution and release checks](docs/distribution.md) for packaging and publication. To run the tests from a clean checkout, initialize both runtimes first.
 
 ```sh
 node skills/amk-web-inspector/bin/init.js --install

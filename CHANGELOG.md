@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Mocker 2.1.2 and Web Inspector 2.1.1 disable npm lifecycle scripts during setup and update the locked HTML parser. Web Inspector also updates semver.
+- Distribution checks test the packaged skills on Node 24 and 26, scan for secrets and audit dependencies. Release drafts include commit-specific installation commands and ZIP verification steps.
+
 ## 2026-12-13
 
 ### Mocker and Web Inspector 2.1.0
