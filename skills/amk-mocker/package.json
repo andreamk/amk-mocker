@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "cheerio": "1.2.0",
-    "lucide": "1.25.0"
+    "lucide": "1.94.0"
   },
   "overrides": {
     "parse5": "8.1.1",
