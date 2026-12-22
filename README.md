@@ -55,6 +55,8 @@ To resume later, give Mocker the project folder or the parent folder containing 
 
 ## Included skills
 
+[Project releases](https://github.com/andreamk/amk-mocker/releases) use calendar versions. For example, `v2026.12.1` identifies the first bundle of December 2026. Each skill follows its own semantic version. The release notes list the exact versions in that bundle.
+
 | Skill | Use it to |
 | --- | --- |
 | [amk-mocker](docs/mocker.md) | Create projects, edit variants and compare designs |

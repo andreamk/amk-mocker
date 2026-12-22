@@ -15,6 +15,23 @@ RUNTIME_FILE = re.compile(
 )
 
 
+def skill_version(text):
+    """Read the quoted metadata.version used in each skill's front matter."""
+    header, end, _ = text.partition("\n---\n")
+    lines = header.splitlines()
+    if not end or lines.count("metadata:") != 1:
+        raise ValueError("Expected a metadata block in SKILL.md")
+    versions = []
+    for line in lines[lines.index("metadata:") + 1:]:
+        if line and not line.startswith(" "):
+            break
+        if line.startswith("  version:"):
+            versions.append(line)
+    if len(versions) != 1 or not re.fullmatch(r'  version: "(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}"', versions[0]):
+        raise ValueError("Expected one quoted MAJOR.MINOR.PATCH in metadata.version")
+    return versions[0].split('"')[1]
+
+
 def check_file(name, mode, data):
     root, skill, path = name.split("/", 2)
     if root != "skills" or mode != "100644" or skill not in SKILLS:
@@ -26,8 +43,10 @@ def check_file(name, mode, data):
     if b"\0" in data or any(part.startswith(".") for part in path.split("/")):
         raise ValueError(f"Binary or hidden file: {name}")
     text = data.decode("utf-8")
-    if path == "SKILL.md" and not text.startswith(f"---\nname: {skill}\n"):
-        raise ValueError(f"Incorrect skill identity: {name}")
+    if path == "SKILL.md":
+        if not text.startswith(f"---\nname: {skill}\n"):
+            raise ValueError(f"Incorrect skill identity: {name}")
+        skill_version(text)
     if path == "package.json":
         package = json.loads(text)
         if set(package.get("scripts", {})) - {"test"}:

@@ -1,4 +1,5 @@
 """Create an unpublished draft only from the tested main commit."""
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
@@ -6,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-from package import build, SKILLS
+from package import build, SKILLS, skill_version
 
 REPO = "andreamk/amk-mocker"
 CLI = "1.12.2"
@@ -20,11 +21,38 @@ def api(path):
     return json.loads(run("gh", "api", f"repos/{REPO}/{path}"))
 
 
+def next_tag(now, existing):
+    prefix = f"v{now.year}.{now.month}."
+    numbers = [int(tag[len(prefix):]) for tag in existing
+               if tag.startswith(prefix) and re.fullmatch(r"[1-9][0-9]*", tag[len(prefix):])]
+    return prefix + str(max(numbers, default=0) + 1)
+
+
+def release_tag():
+    # Draft releases can reserve a version before GitHub creates the tag.
+    tags = run("gh", "api", "--paginate", f"repos/{REPO}/tags?per_page=100",
+               "--jq", ".[].name").splitlines()
+    releases = run("gh", "api", "--paginate", f"repos/{REPO}/releases?per_page=100",
+                   "--jq", ".[].tag_name").splitlines()
+    return next_tag(datetime.now(timezone.utc), tags + releases)
+
+
 def notes(tag, sha):
     if not re.fullmatch(r"[a-f0-9]{40}", sha):
         raise ValueError("Expected the full commit SHA")
     command = f"npx skills@{CLI} add {REPO}@{sha} --skill"
-    return f"""## Install in this project
+    rows = []
+    for skill in SKILLS:
+        text = (Path("skills") / skill / "SKILL.md").read_text(encoding="utf-8")
+        rows.append(f"| `{skill}` | {skill_version(text)} |")
+    versions = "\n".join(rows)
+    return f"""## Included skills
+
+| Skill | Version |
+| --- | --- |
+{versions}
+
+## Install in this project
 
 Check the Immutable badge and the [source commit](https://github.com/{REPO}/commit/{sha}) before installing.
 
@@ -49,9 +77,7 @@ gh release verify-asset {tag} amk-mocker.zip -R {REPO}
 """
 
 
-def draft(tag):
-    if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
-        raise SystemExit("Use a release tag such as v2.1.2")
+def draft(expected=None):
     sha = run("git", "rev-parse", "HEAD")
     main = api("branches/main")
     if run("git", "status", "--porcelain") or main["commit"]["sha"] != sha:
@@ -60,8 +86,9 @@ def draft(tag):
         raise SystemExit("Enable immutable releases first")
     if not main["protected"] or not api("branches/develop")["protected"]:
         raise SystemExit("Protect main and develop first")
-    if any(ref["ref"] == f"refs/tags/{tag}" for ref in api(f"git/matching-refs/tags/{tag}")):
-        raise SystemExit("Use a new tag")
+    tag = release_tag()
+    if expected is not None and expected != tag:
+        raise SystemExit(f"Expected {expected}, but the next release is {tag}")
     runs = api("actions/workflows/distribution.yml/runs?"
                f"branch=main&event=push&head_sha={sha}&per_page=1")["workflow_runs"]
     if not runs or runs[0]["conclusion"] != "success" or runs[0]["head_sha"] != sha:
@@ -79,6 +106,6 @@ def draft(tag):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: python3 -B scripts/distribution/draft.py vMAJOR.MINOR.PATCH")
-    draft(sys.argv[1])
+    if len(sys.argv) > 2:
+        raise SystemExit("Usage: python3 -B scripts/distribution/draft.py [vYYYY.M.N]")
+    draft(*sys.argv[1:])

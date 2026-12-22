@@ -1,3 +1,4 @@
+from datetime import date
 import json
 from pathlib import Path
 import tempfile
@@ -7,7 +8,7 @@ from zipfile import ZipFile
 
 import draft
 from monitor import alternatives
-from package import build, check_file, SKILLS
+from package import build, check_file, SKILLS, skill_version
 
 
 class PackageTests(unittest.TestCase):
@@ -56,8 +57,6 @@ class DraftTests(unittest.TestCase):
                 return {"commit": {"sha": self.sha}, "protected": protected}
             if path == "immutable-releases":
                 return {"enabled": immutable}
-            if path.startswith("git/matching-refs/"):
-                return [{"ref": "refs/tags/v1.2.3"}] if tag else []
             if path.startswith("actions/workflows/"):
                 self.assertIn(f"branch=main&event=push&head_sha={self.sha}", path)
                 return {"workflow_runs": [{"id": 10, "conclusion": status, "head_sha": self.sha}]}
@@ -67,6 +66,11 @@ class DraftTests(unittest.TestCase):
             if args[:2] == ("git", "rev-parse"):
                 return self.sha
             if args[:2] == ("git", "status"):
+                return ""
+            if args[:3] == ("gh", "api", "--paginate"):
+                if args[-1] == ".[].name":
+                    return "v2026.12.1" if tag else ""
+                self.assertEqual(args[-1], ".[].tag_name")
                 return ""
             if args[:3] == ("gh", "run", "download"):
                 asset = Path(args[-1]) / "amk-mocker.zip"
@@ -80,10 +84,30 @@ class DraftTests(unittest.TestCase):
             return "draft"
 
         with patch.object(draft, "api", api), patch.object(draft, "run", run), patch("builtins.print"):
-            draft.draft("v1.2.3")
+            with patch.object(draft, "datetime") as clock:
+                clock.now.return_value = date(2026, 12, 22)
+                draft.draft("v2026.12.1")
 
     def setUp(self):
         self.calls = []
+
+    def test_monthly_counter(self):
+        tags = ["v2026.12.2", "v2026.12.10", "v2026.12.4", "v2026.12.12-rc1", "v2026.1.2"]
+        self.assertEqual(draft.next_tag(date(2026, 12, 22), tags), "v2026.12.11")
+        self.assertEqual(draft.next_tag(date(2027, 1, 1), tags), "v2027.1.1")
+        self.assertEqual(draft.next_tag(date(2026, 1, 4), tags), "v2026.1.3")
+
+    def test_unpublished_draft_reserves_a_version(self):
+        with patch.object(draft, "datetime") as clock, patch.object(draft, "run") as run:
+            clock.now.return_value = date(2026, 12, 22)
+            run.side_effect = ["v2026.12.1", "v2026.12.1\nv2026.12.2"]
+            self.assertEqual(draft.release_tag(), "v2026.12.3")
+
+    def test_version_must_be_unique_and_in_metadata(self):
+        for body in ('', '  version: "1.0"', '  version: "1.0.0"\n  version: "2.0.0"',
+                     '  version: "01.0.0"', 'other:\n  version: "1.2.3"'):
+            with self.subTest(body=body), self.assertRaises(ValueError):
+                skill_version(f'---\nmetadata:\n{body}\n---\n  version: "1.2.3"')
 
     def test_release_gates(self):
         for options in ({"immutable": False}, {"protected": False}, {"status": "failure"},
@@ -100,6 +124,11 @@ class DraftTests(unittest.TestCase):
         notes = args[args.index("--notes") + 1]
         self.assertIn(f"skills@{draft.CLI} add {draft.REPO}@{self.sha} --skill " + " ".join(SKILLS), notes)
         self.assertNotIn("*", notes)
+        self.assertEqual(args[3], "v2026.12.1")
+        for skill in SKILLS:
+            text = Path(f"skills/{skill}/SKILL.md").read_text()
+            version = text.split('  version: "')[1].split('"')[0]
+            self.assertEqual(notes.count(f"| `{skill}` | {version} |"), 1)
 
 
 class ListingTests(unittest.TestCase):
