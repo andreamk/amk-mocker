@@ -1,4 +1,4 @@
-name: Distribution
+name: Security Checks
 
 on:
   push:

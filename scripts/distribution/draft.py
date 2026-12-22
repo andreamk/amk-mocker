@@ -65,7 +65,7 @@ def draft(tag):
     runs = api("actions/workflows/distribution.yml/runs?"
                f"branch=main&event=push&head_sha={sha}&per_page=1")["workflow_runs"]
     if not runs or runs[0]["conclusion"] != "success" or runs[0]["head_sha"] != sha:
-        raise SystemExit("The main push must pass Distribution first")
+        raise SystemExit("Security Checks must pass on the push to main first")
     with tempfile.TemporaryDirectory() as root:
         asset = Path(root) / "amk-mocker.zip"
         local = Path(root) / "local.zip"
