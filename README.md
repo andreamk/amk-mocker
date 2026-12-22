@@ -1,5 +1,8 @@
 # AMK Mocker
 
+[![Distribution](https://github.com/andreamk/amk-mocker/actions/workflows/distribution.yml/badge.svg)](https://github.com/andreamk/amk-mocker/actions/workflows/distribution.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/andreamk/amk-mocker/badge)](https://scorecard.dev/viewer/?uri=github.com/andreamk/amk-mocker)
+
 AMK Mocker is an open-source skill for creating and refining mockups through conversation with your coding agent. Capture one or more pages from a website or web app, or start from scratch. Compare variants locally without changing the original project.
 
 **[User guide](https://mocker.amkdeveloper.com/)** · **[Install](#install)** · **[Security](SECURITY.md)**

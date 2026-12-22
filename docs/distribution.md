@@ -9,6 +9,10 @@
 
 The weekly job checks search metadata for the five names on skills.sh. A failure may indicate another publisher, an API error or a legitimate fork. Review the source before reporting a suspected copy. Results cover only the listings returned by search. The job never installs the listed skills.
 
+## README badges
+
+The Distribution badge links to GitHub Actions. The OpenSSF Scorecard badge links to the latest public assessment of this repository. The [Scorecard workflow](../.github/workflows/scorecard.yml) publishes results on pushes to `develop`, weekly and after branch protection rule changes. It runs only on the default branch. Check the publication step if the score does not update.
+
 ## Test the ZIP
 
 Run from the repository root on Linux with Bash, Python 3.11+, Git, unzip, Node.js, npm and Chromium system libraries. Use a fresh destination. The builder includes tracked skill files only. Stage new files before checking them locally.
