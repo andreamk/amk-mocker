@@ -69,7 +69,7 @@ class PageReader {
       filter: (node) => node.nodeName === 'A' && Boolean(node.getAttribute('href')),
       replacement: (content, node) => {
         const text = content.replace(/\s*\n+\s*/g, ' ').trim();
-        const href = node.getAttribute('href').replace(/([()])/g, '\\$1');
+        const href = node.getAttribute('href').replace(/([\\()])/g, '\\$1');
         return text ? `[${text}](${href})` : '';
       },
     });
@@ -80,7 +80,12 @@ class PageReader {
     });
     turndown.addRule('tableCell', {
       filter: ['th', 'td'],
-      replacement: (content) => ` ${content.replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim()} |`,
+      replacement: (content) => {
+        // Turndown has already escaped ordinary text. Keep escape pairs intact.
+        const cell = content.replace(/\s+/g, ' ').trim();
+        const escaped = cell.replace(/\\.|\|/g, (token) => token === '|' ? '\\|' : token);
+        return ` ${escaped} |`;
+      },
     });
     turndown.addRule('tableRow', {
       filter: 'tr',

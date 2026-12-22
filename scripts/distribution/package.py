@@ -66,9 +66,7 @@ def check_file(name, mode, data):
                 r"sha512-[A-Za-z0-9+/]{86}==", dep.get("integrity", "")
             ):
                 raise ValueError(f"Untrusted dependency source or missing SHA-512: {key}")
-            darwin_optional = (key == "node_modules/fsevents" and dep.get("optional") is True
-                               and dep.get("os") == ["darwin"])
-            if dep.get("hasInstallScript") and not darwin_optional:
+            if dep.get("hasInstallScript"):
                 raise ValueError(f"Review new dependency install script: {key}")
 
 

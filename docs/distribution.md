@@ -28,7 +28,7 @@ python3 scripts/distribution/package.py "$out/amk-mocker.zip"
 bash scripts/distribution/test.sh "$out/amk-mocker.zip"
 ```
 
-The builder checks skill names, file types, npm version pins and registry integrity fields. The lockfile permits the optional macOS package `fsevents` to declare an install script. Setup disables lifecycle scripts for every package. Keep the parse5 override until Cheerio accepts a patched release directly.
+The builder checks skill names, file types, npm version pins and registry integrity fields. It rejects dependencies that declare install scripts in the lockfile. Setup disables lifecycle scripts for every package. Keep the parse5 override until Cheerio accepts a patched release directly.
 
 ## Publish
 
